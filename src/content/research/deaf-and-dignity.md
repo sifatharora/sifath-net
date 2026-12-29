@@ -18,8 +18,8 @@ My project explores how student-led outreach at Gurdwara Sahibs can build awaren
 
 I hope this work can help inform future outreach efforts and inspire more students and communities to participate, while keeping Deaf artisans and their voices at the center of the initiative.
 
-## Looking ahead to NASMDA
+## Looking ahead to NASMDA 2027
 
-I am excited to present this research at the upcoming NASMDA conference. I look forward to sharing what we have learned and discussing ways to promote dignity, accessibility, and representation within our communities.
+I am excited to present this research at NASMDA 2027. I look forward to sharing what we have learned and discussing ways to promote dignity, accessibility, and representation within our communities.
 
 To me, seva means creating opportunities for people to contribute and be recognized. Our Deaf siblings deserve a seat at the table, and I hope this initiative continues to help make that possible.
