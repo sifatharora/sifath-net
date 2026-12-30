@@ -1,410 +1,64 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import SocialLinks from '../components/SocialLinks.astro';
+import { site } from '../site';
 ---
-
-<Layout
-  title="About"
-  description="Learn about Sifath Arora — a Redmond High School sophomore passionate about dentistry, chemistry, music, and community advocacy."
->
-  <div class="about-hero">
-    <div class="container about-hero-inner">
-      <div class="about-intro">
-        <div class="about-photo" aria-hidden="true">🦷</div>
-        <p class="section-label">About</p>
-        <h1>Sifath Arora</h1>
-        <p class="about-tagline">
-          Sophomore at Redmond High · aspiring dentist · community builder
-        </p>
-      </div>
-      <dl class="about-facts">
-        <div class="fact">
-          <dt>School</dt>
-          <dd>Redmond High School, 10th grade</dd>
-        </div>
-        <div class="fact">
-          <dt>GPA</dt>
-          <dd>4.0</dd>
-        </div>
-        <div class="fact">
-          <dt>Currently</dt>
-          <dd>Chemistry &amp; biology coursework</dd>
-        </div>
-        <div class="fact">
-          <dt>Contact</dt>
-          <dd><SocialLinks variant="stacked" /></dd>
-        </div>
-      </dl>
-    </div>
+<Layout title="About" description="A little about my interests, research, music, service, and the things I've learned along the way.">
+  <div class="container page-header">
+    <p class="section-label">About me</p>
+    <h1>More than a dental journal.</h1>
+    <p>I'm Sifath. I enjoy figuring things out, meeting people, and getting involved in projects that mean something to me.</p>
   </div>
-
-  <div class="container about-body">
-    <section class="about-section">
-      <h2>What drives me</h2>
-      <div class="about-columns">
-        <p>
-          I've always gravitated toward science — especially anything connected to health.
-          Dentistry caught my attention because it's hands-on, creative, and deeply personal.
-          Helping someone feel confident in their smile is a kind of care that stays with them.
-        </p>
-        <p>
-          This year I'm taking chemistry, and it's changed how I think about the dental topics
-          I write about each week. Understanding ions, pH, and chemical bonding gives me a
-          deeper lens on enamel, cavities, and the science behind everyday oral health.
-        </p>
-      </div>
-    </section>
-
-    <section class="about-section">
-      <h2>Beyond the classroom</h2>
-      <ul class="activity-list">
-        <li>
-          <strong>First Chair Violin</strong>
-          <span>School orchestra — eight years of performance and discipline</span>
-        </li>
-        <li>
-          <strong>Varsity Slow-Pitch Softball</strong>
-          <span>Teamwork and competition at the varsity level</span>
-        </li>
-        <li>
-          <strong>Destination Imagination</strong>
-          <span>8 years · 5× Global Finalist · 10th worldwide in improv</span>
-        </li>
-        <li>
-          <strong>Sikh Advocacy Day</strong>
-          <span>Civic engagement with state legislators on inclusive education</span>
-        </li>
-        <li>
-          <strong>Religious School Volunteer</strong>
-          <span>Weekly — teaching Punjabi, Sikh history, and core academics</span>
-        </li>
-      </ul>
-    </section>
-
-    <section class="about-section project-spotlight">
-      <div class="project-card">
-        <p class="section-label">Featured project</p>
-        <h2>Deaf &amp; Dignity — BPSSD Initiative</h2>
-        <p>
-          Through the Bhagat Puran Singh School for the Deaf (BPSSD) initiative, I am helping
-          connect the creativity and craftsmanship of Deaf students in Amritsar with Sikh
-          communities in the United States. Our student-led outreach introduces their work to
-          the Sangat and explores opportunities for meaningful engagement.
-        </p>
-        <p>
-          My research focuses on Deaf inclusion, vocational empowerment, and representation.
-          I am excited to present our work at NASMDA 2027 and continue
-          building a community where our Deaf siblings have a seat at the table.
-        </p>
-        <a href="/research/deaf-and-dignity" class="project-link">Read about the project &rarr;</a>
-      </div>
-    </section>
-
-    <section class="about-section">
-      <h2>Interests</h2>
-      <ul class="interest-tags">
-        <li>Dentistry</li>
-        <li>Chemistry</li>
-        <li>Biology</li>
-        <li>Community Service</li>
-        <li>Cultural Advocacy</li>
-        <li>Music</li>
-        <li>Research</li>
-        <li>Public Speaking</li>
-      </ul>
-    </section>
+  <div class="container about-layout">
+    <article class="about-story">
+      <section class="about-section">
+        <h2>Why dentistry?</h2>
+        <p>I've always been drawn to science, but dentistry interests me because it's such a hands-on way to help people. I like the idea of a career where I can use what I know about the human body and still have a real connection with the person sitting in front of me.</p>
+        <p>I've been learning about this through my science classes, shadowing, research and my own reading. I started my dental journal as a way to keep track of it all, and it's become a place where I can ask questions without needing to have all the answers yet.</p>
+      </section>
+      <section class="about-section">
+        <h2>Outside of school</h2>
+        <p>I've played violin for years, and I love being part of an orchestra. I also play varsity slow-pitch softball and have spent eight years doing Destination Imagination. I enjoy the challenge of improvising with a team, especially when the plan goes out the window.</p>
+        <p>Seva is a big part of my life. I volunteer at a Sikh religious school, where I help teach Punjabi and Sikh history, work with students, and organize activities. That's also a big reason why I care about the BPSSD initiative.</p>
+        <a href="/research/deaf-and-dignity" class="text-link">More about Deaf &amp; Dignity ↗</a>
+      </section>
+    </article>
+    <aside class="side-note">
+      <p class="eyebrow">A few things I care about</p>
+      <ul><li>Dentistry &amp; biology</li><li>Making healthcare more accessible</li><li>Research that connects to real people</li><li>Violin &amp; music</li><li>Sikh seva and community service</li></ul>
+      <div class="side-links"><a href={`mailto:${site.email}`}>Email ↗</a><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+    </aside>
   </div>
-
-  <div class="container resume-block" id="resume">
-    <p class="section-label">Resume</p>
-    <h2>Experience &amp; achievements</h2>
-
-    <div class="resume-grid">
-      <section class="resume-section">
-        <h3>Education</h3>
-        <div class="resume-item">
-          <strong>Redmond High School</strong>
-          <span>Redmond, WA — 10th Grade · GPA 4.0</span>
-        </div>
-      </section>
-
-      <section class="resume-section">
-        <h3>Projects</h3>
-        <div class="resume-item">
-          <strong>Deaf &amp; Dignity — BPSSD Initiative</strong>
-          <span>Student Researcher &amp; Community Outreach</span>
-          <p>Exploring Deaf inclusion, craftsmanship, and community engagement through student-led outreach, with a research poster planned for NASMDA 2027.</p>
-        </div>
-        <div class="resume-item">
-          <strong>Life Science &amp; Dentistry Capstone</strong>
-          <span>3rd Place</span>
-          <p>Research project exploring connections between life science and dentistry.</p>
-        </div>
-      </section>
-
-      <section class="resume-section">
-        <h3>Leadership &amp; Advocacy</h3>
-        <div class="resume-item">
-          <strong>Sikh Advocacy Day Participant</strong>
-          <p>Advocated for inclusive education and Sikh representation in curriculum with state legislators.</p>
-        </div>
-        <div class="resume-item">
-          <strong>Education &amp; Culture Blog Creator</strong>
-          <p>Weekly dental journal and writing on Sikh identity, student experiences, and cultural representation.</p>
-        </div>
-      </section>
-
-      <section class="resume-section">
-        <h3>Volunteer</h3>
-        <div class="resume-item">
-          <strong>Religious School Volunteer</strong>
-          <span>Federal Way, WA — Weekly</span>
-          <p>Teach Punjabi, Sikh history, and core academics. Organize math competitions and mentor students.</p>
-        </div>
-      </section>
-
-      <section class="resume-section">
-        <h3>Activities</h3>
-        <ul class="compact-list">
-          <li>Varsity Slow-Pitch Softball</li>
-          <li>Orchestra — First Chair Violin</li>
-          <li>Destination Imagination (5× Global Finalist)</li>
-          <li>DECA — Business Law &amp; Ethics</li>
-          <li>Science Olympiad — Top 3 regional &amp; state</li>
-          <li>National Junior Honor Society</li>
-        </ul>
-      </section>
-
-      <section class="resume-section">
-        <h3>Achievements</h3>
-        <ul class="compact-list">
-          <li>10th Place Worldwide, DI Global Finals (Improv)</li>
-          <li>Regional Winner, Sikh Youth Symposium</li>
-          <li>3rd Place, Life Science &amp; Dentistry Capstone</li>
-          <li>Winner, Research Capstone Final Contact Contest</li>
-          <li>First Chair Violinist, School Orchestra</li>
-        </ul>
-      </section>
-    </div>
-  </div>
+  <section class="container resume" id="resume">
+    <h2>Experience &amp; milestones</h2>
+    <div class="resume-group"><h3>Research</h3><div class="entries">
+      <article><strong><a href="/research/deaf-and-dignity">Deaf &amp; Dignity — BPSSD Initiative</a></strong><p>Student researcher and outreach volunteer. Exploring how we can raise awareness of Deaf artisans and their work; preparing to share our research at NASMDA 2027.</p></article>
+      <article><strong><a href="/research/dentistry-capstone">Life Science &amp; Dentistry Capstone</a></strong><p>Third place. Researched the connection between life science and dentistry and presented my findings.</p></article>
+      <article><strong>Healthcare shadowing</strong><p>Observed care at EyeSite and Ballard Modern Dentistry to learn more about the day-to-day work of healthcare professionals.</p></article>
+    </div></div>
+    <div class="resume-group"><h3>Community</h3><div class="entries">
+      <article><strong>Sikh religious school volunteer</strong><p>Help teach Punjabi, Sikh history and academics, organize math competitions, and support students.</p></article>
+      <article><strong>Sikh Advocacy Day participant</strong><p>Spoke with state legislators about Sikh representation and inclusive education.</p></article>
+      <article><strong>Sikh Youth Symposium</strong><p>Regional winner.</p></article>
+    </div></div>
+    <div class="resume-group"><h3>Activities</h3><div class="entries">
+      <article><strong>Destination Imagination</strong><p>Eight years of DI, five Global Finals, and 10th in the world in improv in 2026.</p></article>
+      <article><strong>Orchestra</strong><p>First chair violin and section leadership.</p></article>
+      <article><strong>Varsity slow-pitch softball</strong><p>Catcher and team member.</p></article>
+      <article><strong>Science Olympiad · DECA · National Junior Honor Society</strong><p>Exploring new interests in science, business law, ethics and service.</p></article>
+    </div></div>
+  </section>
 </Layout>
-
 <style>
-  .about-hero {
-    padding: clamp(3rem, 7vw, 4.5rem) 0;
-    background: var(--bg-soft);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .about-hero-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: end;
-  }
-
-  .about-intro {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .about-photo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    background: var(--accent-light);
-    border: 3px solid var(--bg-elevated);
-    box-shadow: var(--shadow-sm);
-    margin-bottom: 0.25rem;
-    font-size: 4rem;
-    line-height: 1;
-  }
-
-  .about-tagline {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    margin: 0;
-    line-height: 1.6;
-  }
-
-  .about-facts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
-    margin: 0;
-  }
-
-  .fact dt {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.25rem;
-  }
-
-  .fact dd {
-    margin: 0;
-    font-size: 0.95rem;
-    color: var(--text);
-    line-height: 1.5;
-  }
-
-  .fact dd :global(.social-links) {
-    margin-top: 0.15rem;
-  }
-
-  .about-body {
-    padding: clamp(2.5rem, 6vw, 4rem) 0;
-  }
-
-  .about-section {
-    margin-bottom: 3rem;
-  }
-
-  .about-section h2 {
-    font-size: 1.65rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .about-columns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-  }
-
-  .about-columns p {
-    color: var(--text-muted);
-    margin: 0;
-    line-height: 1.75;
-  }
-
-  .activity-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-
-  .activity-list li {
-    display: grid;
-    grid-template-columns: 11rem 1fr;
-    gap: 1rem;
-    padding: 1rem 1.35rem;
-    border-bottom: 1px solid var(--border);
-    align-items: baseline;
-  }
-
-  .activity-list li:last-child {
-    border-bottom: none;
-  }
-
-  .activity-list strong {
-    font-family: var(--font-serif);
-    font-size: 1rem;
-    color: var(--text);
-  }
-
-  .activity-list span {
-    font-size: 0.92rem;
-    color: var(--text-muted);
-  }
-
-  .project-spotlight {
-    margin-bottom: 3rem;
-  }
-
-  .project-card {
-    padding: 2rem 2.25rem;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    border-left: 4px solid var(--accent);
-  }
-
-  .project-card h2 {
-    margin-bottom: 0.75rem;
-  }
-
-  .project-card p {
-    color: var(--text-muted);
-    line-height: 1.75;
-    max-width: 60ch;
-  }
-
-  .project-link {
-    display: inline-block;
-    margin-top: 0.5rem;
-    font-weight: 600;
-    font-size: 0.92rem;
-    text-decoration: none;
-  }
-
-  .interest-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .interest-tags li {
-    font-size: 0.85rem;
-    font-weight: 600;
-    padding: 0.4rem 0.9rem;
-    border-radius: 999px;
-    background: var(--accent-light);
-    color: var(--accent-dark);
-  }
-
-  .resume-block {
-    padding-bottom: 4rem;
-    border-top: 1px solid var(--border);
-    padding-top: 3rem;
-  }
-
-  .resume-block > h2 {
-    margin-bottom: 2rem;
-  }
-
-  .resume-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem 3rem;
-  }
-
-  .compact-list {
-    padding-left: 1.25rem;
-    margin: 0;
-  }
-
-  .compact-list li {
-    margin-bottom: 0.45rem;
-    font-size: 0.95rem;
-    color: var(--text-muted);
-  }
-
-  @media (max-width: 768px) {
-    .about-hero-inner,
-    .about-columns,
-    .resume-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .about-facts {
-      grid-template-columns: 1fr;
-    }
-
-    .activity-list li {
-      grid-template-columns: 1fr;
-      gap: 0.25rem;
-    }
-  }
+  .about-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,.42fr);gap:clamp(2rem,6vw,5rem);padding-bottom:2.6rem}
+  .about-section{margin-bottom:2.2rem}.about-section p{color:var(--text-muted);max-width:62ch}.about-section h2{font-size:2rem}
+  .side-note{border-top:2px solid var(--text);padding:1.15rem 0}
+  .side-note ul{padding:0;list-style:none;margin:1rem 0 1.4rem}.side-note li{border-bottom:1px solid var(--border);padding:.65rem 0;font-size:.93rem}
+  .side-links{display:flex;gap:1rem;font-size:.85rem}
+  .resume{border-top:1px solid var(--border);padding-block:3rem;scroll-margin-top:85px}
+  .resume h2{margin-bottom:2rem}
+  .resume-group{display:grid;grid-template-columns:180px 1fr;gap:1.5rem;border-top:1px solid var(--border);padding:1.6rem 0}
+  .resume-group h3{font:.82rem var(--font-mono);color:var(--accent);text-transform:uppercase;letter-spacing:.05em;padding-top:.3rem}
+  .entries{display:grid;gap:1.3rem}.entries article+article{padding-top:1.15rem;border-top:1px solid var(--border)}
+  .entries strong{font-weight:600}.entries p{font-size:.95rem;color:var(--text-muted);margin:.3rem 0 0}
+  @media(max-width:720px){.about-layout{grid-template-columns:1fr;gap:1rem}.resume-group{grid-template-columns:1fr;gap:.5rem}}
 </style>

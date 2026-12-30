@@ -1,25 +1,25 @@
 ---
-title: "Deaf & Dignity — Bhagat Puran Singh School Initiative"
-description: "Student-led research and outreach connecting Deaf student craftsmanship with Sikh communities and promoting dignity, inclusion, and representation."
+title: "Deaf & Dignity — BPSSD Initiative"
+description: "I'm learning how we can introduce the work of Deaf artisans in Amritsar to the Sangat and create more opportunities for their craftsmanship to be recognized."
 date: 2026-12-10
-category: "Community Research"
+category: "Community research"
 tags: ["Deaf inclusion", "community outreach", "Sikh seva", "research", "NASMDA"]
 ---
 
-## Crafts, dignity, and community connection
+## Why I wanted to do this
 
-Through Deaf & Dignity, I have been working on an initiative supporting the Bhagat Puran Singh School for the Deaf (BPSSD), operated by Pingalwara in Amritsar, Punjab. The school's students express their creativity through craftsmanship and vocational learning.
+The Bhagat Puran Singh School for the Deaf (BPSSD), operated by Pingalwara in Amritsar, gives Deaf students the opportunity to learn vocational skills and express themselves through craftsmanship. Their work includes handmade items such as keychains, dupattas, bags, and more.
 
-Our goal is to introduce their work to the Sangat and create opportunities for recognition, representation, and meaningful connection. This is about more than fundraising: it is about valuing Deaf students' skills and contributions.
+I wanted to help introduce their work to the Sangat here in the United States. One thing I really care about with this project is that the focus stays on the artisans and what they create, rather than treating them as people who simply need help. Their talent deserves to be recognized on its own.
 
-## My research and outreach
+## The research
 
-My project explores how student-led outreach at Gurdwara Sahibs can build awareness of BPSSD craftsmanship and encourage community engagement. I have worked on background research, outreach materials, community conversations, and a research poster.
+My research looks at how outreach at Gurdwara Sahibs can bring more awareness to BPSSD and its craftsmanship. I've worked on making outreach materials, talking with members of the Sangat, learning what interests them, and preparing a research poster to share what we learned.
 
-I hope this work can help inform future outreach efforts and inspire more students and communities to participate, while keeping Deaf artisans and their voices at the center of the initiative.
+An important part of this project has been thinking about what we can do better the next time we bring the products to a community. I hope our work can make it easier for other communities to get involved and support the artisans.
 
-## Looking ahead to NASMDA 2027
+## What's next
 
-I am excited to present this research at NASMDA 2027. I look forward to sharing what we have learned and discussing ways to promote dignity, accessibility, and representation within our communities.
+I'm preparing to present this project at NASMDA 2027. I'm excited to share our experiences, the research behind the initiative, and the ways I hope we can expand our outreach.
 
-To me, seva means creating opportunities for people to contribute and be recognized. Our Deaf siblings deserve a seat at the table, and I hope this initiative continues to help make that possible.
+For me, seva means being willing to listen, learn, and make space for others. That's something I want to carry with me as I continue working on this initiative.

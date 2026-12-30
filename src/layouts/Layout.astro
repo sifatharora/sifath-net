@@ -1,43 +1,41 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-
-interface Props {
-  title: string;
-  description?: string;
-}
-
-const { title, description = 'Sifath Arora — exploring dentistry, science, advocacy, and community through high school.' } = Astro.props;
-const fullTitle = title === 'Home' ? 'Sifath Arora' : `${title} | Sifath Arora`;
-const iconVersion = '4';
+interface Props {title:string;description?:string}
+const {title,description='Personal notes on dentistry, science, research and seva by Sifath Arora.'}=Astro.props;
+const fullTitle=title==='Home'?'Sifath Arora':`${title} | Sifath Arora`;
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#2a6359" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://sifath.net" />
-    <link rel="icon" href={`/favicon.svg?v=${iconVersion}`} type="image/svg+xml" />
-    <link rel="apple-touch-icon" href={`/favicon.svg?v=${iconVersion}`} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content={description}/>
+    <meta name="theme-color" content="#fbf9f4"/>
+    <meta property="og:title" content={fullTitle}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content={new URL(Astro.url.pathname,'https://sifath.net').href}/>
+    <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <script is:inline>
+      try{
+        const saved=localStorage.getItem('sifath-theme');
+        document.documentElement.dataset.theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+      }catch{}
+    </script>
     <title>{fullTitle}</title>
   </head>
   <body>
-    <Header />
-    <main>
-      <slot />
-    </main>
-    <Footer />
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header/>
+    <main id="main"><slot/></main>
+    <Footer/>
   </body>
 </html>
-
 <style is:global>
   @import '../styles/global.css';
+  .skip-link{position:absolute;top:-100px;left:1rem;z-index:110;padding:.5rem 1rem;background:var(--bg);color:var(--text)}
+  .skip-link:focus{top:1rem}
 </style>

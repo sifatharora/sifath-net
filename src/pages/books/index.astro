@@ -12,14 +12,13 @@ function stars(rating: number) {
 
 <Layout
   title="Book Reviews"
-  description="Book reviews by Sifath Arora — science, health, culture, and personal growth."
+  description="Books I've read and my thoughts on them."
 >
   <div class="container page-header">
-    <p class="section-label">Book Reviews</p>
-    <h1>What I'm reading</h1>
+    <p class="section-label">Bookshelf</p>
+    <h1>On my bookshelf.</h1>
     <p>
-      Reviews of books on science, health, dentistry, culture, and personal growth.
-      I'll update this as I finish new reads.
+      A running list of books I've read and what I took away from them.
     </p>
   </div>
 
@@ -46,7 +45,7 @@ function stars(rating: number) {
         ))}
       </div>
     ) : (
-      <p class="empty-state">No book reviews yet. Check back soon!</p>
+      <p class="empty-state">Nothing on the shelf yet.</p>
     )}
   </div>
 </Layout>
@@ -58,3 +57,4 @@ function stars(rating: number) {
     margin: -0.25rem 0 0.5rem;
   }
 </style>
+

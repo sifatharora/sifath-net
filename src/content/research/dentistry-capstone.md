@@ -1,25 +1,23 @@
 ---
 title: "Life Science & Dentistry Research Capstone"
-description: "A capstone project exploring connections between life science and dentistry, earning 3rd place."
+description: "My first step into researching how biology connects to dental care. The project placed third."
 date: 2025-05-18
-category: "Capstone Project"
+category: "Capstone project"
 award: "3rd Place"
 tags: ["dentistry", "life science", "research"]
 ---
 
-For my research capstone, I explored the intersection of life science and dentistry — looking at how biological principles apply to oral health and dental care.
+I chose this topic because I wanted to understand the science behind something I was already interested in: dentistry.
 
-## Project overview
+## What I looked at
 
-The project involved researching how cellular biology, microbiology, and anatomy connect to common dental procedures and preventive care. I presented my findings in a final contact contest format, focusing on making complex science accessible to a general audience.
+I researched the ways cellular biology, microbiology, and anatomy relate to oral health, preventive care, and dental procedures. A big part of the challenge was figuring out how to explain the science in a way that made sense to people who weren't already familiar with it.
 
-## Results
+## What came out of it
 
-- **3rd Place** in the Life Science & Dentistry Research Capstone Project
-- **Winner** of the Research Capstone Final Contact Contest
+- Third place in the Life Science & Dentistry Research Capstone Project.
+- Winner of the Research Capstone Final Contact Contest.
 
-## What I learned
+## What I took away
 
-This project reinforced my interest in dentistry as a career that sits at the intersection of science and patient care. Presenting research also helped me develop my public speaking and communication skills — something I value from my Destination Imagination experience as well.
-
-I'm planning to build on this work with more research projects throughout high school.
+The project made me realize how much I enjoy connecting science to practical questions. It also gave me more experience talking about research and explaining ideas out loud. I want to keep building on that as I learn more about dentistry.

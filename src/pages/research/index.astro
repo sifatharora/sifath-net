@@ -1,53 +1,36 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
-
-const projects = (await getCollection('research'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const projects=(await getCollection('research')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
 ---
-
-<Layout
-  title="Research"
-  description="Research projects by Sifath Arora — science capstones, competitions, and academic work."
->
+<Layout title="Research" description="My research projects in dentistry, life science and Deaf inclusion.">
   <div class="container page-header">
     <p class="section-label">Research</p>
-    <h1>Projects &amp; competitions</h1>
-    <p>
-      Science capstone projects, competition highlights, and research I'm proud of.
-      I'll add new projects here as I continue through high school.
-    </p>
+    <h1>Questions I'm working on.</h1>
+    <p>These are the projects I've spent time researching, presenting, and learning from. I'm particularly interested in work that connects science with the people it affects.</p>
   </div>
-
-  <div class="container" style="padding-bottom: 4rem;">
-    {projects.length > 0 ? (
-      <div class="card-grid">
-        {projects.map((project) => (
-          <article class="card">
-            <p class="card-meta">
-              {project.data.date.toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-              })}
-              {project.data.category && ` · ${project.data.category}`}
-            </p>
-            <h3><a href={`/research/${project.slug}`}>{project.data.title}</a></h3>
-            {project.data.award && (
-              <p class="award-badge">{project.data.award}</p>
-            )}
-            <p class="card-desc">{project.data.description}</p>
-            {project.data.tags.length > 0 && (
-              <ul class="tag-list">
-                {project.data.tags.map((tag) => (
-                  <li class="tag">{tag}</li>
-                ))}
-              </ul>
-            )}
-          </article>
-        ))}
-      </div>
-    ) : (
-      <p class="empty-state">No research projects yet. Check back soon!</p>
-    )}
+  <div class="container project-list">
+    {projects.map(project=>{
+      const featured=project.slug==='deaf-and-dignity';
+      return <article class:list={['project-item',featured&&'featured']}>
+        {featured&&<a href={`/research/${project.slug}`} class="project-image"><img src="/images/bpssd-visit.webp" width="1500" height="844" alt="A photo from my December 2026 visit to India"/></a>}
+        <div class="project-summary">
+          <p class="eyebrow">{project.data.date.toLocaleDateString('en-US',{year:'numeric',month:'long',timeZone:'UTC'})} · {project.data.category}</p>
+          <h2><a href={`/research/${project.slug}`}>{project.data.title}</a></h2>
+          {project.data.award&&<p class="award-badge">{project.data.award}</p>}
+          <p>{project.data.description}</p>
+          <a class="text-link" href={`/research/${project.slug}`}>Read about the project ↗</a>
+        </div>
+      </article>
+    })}
   </div>
 </Layout>
+<style>
+  .project-list{padding-bottom:4rem}
+  .project-item{padding:2rem 0;border-bottom:1px solid var(--border)}
+  .featured{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,.92fr);gap:2.5rem;align-items:center;padding-top:0}
+  .project-image{border-radius:3px;overflow:hidden;background:var(--bg-soft)}
+  .project-image img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}.project-image:hover img{transform:scale(1.025)}
+  .project-summary h2{font-size:clamp(1.8rem,3.5vw,2.4rem)}.project-summary h2 a{color:var(--text);text-decoration:none}.project-summary h2 a:hover{color:var(--accent)}.project-summary>p:not(.eyebrow):not(.award-badge){color:var(--text-muted);max-width:56ch}
+  @media(max-width:720px){.featured{grid-template-columns:1fr;gap:1.25rem}}
+</style>

@@ -1,476 +1,152 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import SocialLinks from '../components/SocialLinks.astro';
 import { getCollection } from 'astro:content';
+import { site } from '../site';
 
 const allPosts = await getCollection('blog');
-const researchProjects = await getCollection('research');
-
-function getWeekNumber(title: string) {
-  const match = title.match(/^Week (\d+)/);
-  return match ? Number(match[1]) : null;
+const journal = allPosts.filter(p => p.data.category === 'dentistry')
+  .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
+const weekNumber = (title: string) => Number(title.match(/^Week (\d+)/)?.[1] || 0);
+const weekPosts = new Map<number, typeof journal[number]>();
+for (const post of journal) {
+  const week = weekNumber(post.data.title);
+  if (week && !weekPosts.has(week)) weekPosts.set(week, post);
 }
-
-const journalPosts = allPosts
-  .filter((p) => p.data.category === 'dentistry')
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
-const latest = journalPosts[0];
-const recent = journalPosts.slice(0, 4);
-const latestWeek = latest ? getWeekNumber(latest.data.title) : null;
-const weekCount = journalPosts.reduce((max, post) => {
-  const week = getWeekNumber(post.data.title);
-  return week && week > max ? week : max;
-}, 0);
+const weekCount = Math.max(0, ...weekPosts.keys());
+const latest = journal[0];
+const recent = journal.slice(0, 5);
+const month = (date: Date) => date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone:'UTC' });
+const cleanTitle = (title: string) => title.replace(/^Week \d+\s*[–—-]\s*/, '');
 ---
 
-<Layout
-  title="Home"
-  description="Sifath Arora — sophomore at Redmond High School exploring dentistry through research, chemistry, and community service."
->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-main">
-        <p class="hero-greeting">Hi, I'm</p>
-        <h1>Sifath Arora</h1>
-        <p class="hero-lead">
-          Sophomore at Redmond High exploring dentistry — one journal entry at a time.
-        </p>
-        <div class="hero-meta">
-          <span class="meta-chip">Week {weekCount} of the journal</span>
-          <span class="meta-chip">Chemistry · Biology · Service</span>
-        </div>
-        <SocialLinks />
+<Layout title="Home" description="I'm Sifath Arora. A little about my interest in dentistry, research, music, and seva, and the things I'm learning along the way.">
+  <section class="container intro">
+    <div class="intro-copy">
+      <p class="eyebrow"><span class="live-dot"></span> Dentistry, science &amp; seva</p>
+      <h1>Hi, I'm <em>Sifath.</em></h1>
+      <p class="intro-lead">I'm a high school sophomore interested in dentistry, the science behind it, and the people it serves.</p>
+      <p>I started keeping a dental journal to figure out how the things I learn in class connect to the real world. Outside of that, I play violin, play softball, and spend a lot of my time on community projects and seva.</p>
+      <div class="intro-links">
+        <a class="text-link" href="/about">A bit more about me <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
       </div>
+    </div>
+    <aside class="journal-panel" aria-label="Dental journal activity">
+      <div class="journal-top"><span class="eyebrow">My dental journal</span><a href="/blog" aria-label="Explore journal">↗</a></div>
+      <div class="journal-number">{weekCount}<span> weeks in.</span></div>
+      <p class="journal-description">One new thing to learn each week.</p>
+      <div class="journal-calendar" aria-label="Journal weeks">
+        {Array.from({length: Math.max(52, weekCount)}, (_, index)=> index + 1).map(week => {
+          const post = weekPosts.get(week);
+          return post ? <a href={`/blog/${post.slug}`} title={`Week ${week}: ${cleanTitle(post.data.title)}`} aria-label={`Week ${week}: ${cleanTitle(post.data.title)}`} class:list={['calendar-cell','written', week === weekCount && 'newest']} /> :
+            <span class="calendar-cell" title={`Week ${week}: no entry yet`} aria-hidden="true" />;
+        })}
+      </div>
+      <div class="calendar-caption"><span>Week 1</span><span>Week {Math.max(52, weekCount)}</span></div>
+      {latest && <a class="latest-note" href={`/blog/${latest.slug}`}>
+        <span class="eyebrow">Latest entry · {month(latest.data.date)}</span>
+        <strong>{cleanTitle(latest.data.title)}</strong>
+        <span>Read my note <span aria-hidden="true">↗</span></span>
+      </a>}
+    </aside>
+  </section>
 
-      {latest && (
-        <a href={`/blog/${latest.slug}`} class="featured-card">
-          <span class="featured-label">Latest entry</span>
-          <h2>{latest.data.title.replace(/^Week \d+ – /, '')}</h2>
-          <p>{latest.data.description}</p>
-          <span class="featured-link">
-            Read week {latestWeek} &rarr;
-          </span>
-        </a>
-      )}
+  <section class="container feature" aria-labelledby="project-title">
+    <a class="feature-photo" href="/research/deaf-and-dignity">
+      <img src="/images/bpssd-visit.webp" alt="A photo from my visit to India, standing with two other people and holding a bouquet of roses" width="1500" height="844" fetchpriority="high" />
+      <span class="photo-label">December 2026</span>
+    </a>
+    <div class="feature-copy">
+      <p class="eyebrow">Research &amp; seva</p>
+      <h2 id="project-title">Deaf &amp; Dignity</h2>
+      <p class="feature-subtitle">Bhagat Puran Singh School for the Deaf</p>
+      <p>I've been working on a project that brings the work of Deaf artisans in Amritsar to the Sikh community here. I wanted to understand how we can make their craftsmanship more visible, and give the Sangat a chance to learn about the people behind it.</p>
+      <p>I'm really looking forward to sharing what we've learned at NASMDA 2027.</p>
+      <a class="text-link" href="/research/deaf-and-dignity">Read about the initiative <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
-  <section class="section stats-bar">
-    <div class="container stats-grid">
-      <div class="stat">
-        <span class="stat-num">{weekCount}</span>
-        <span class="stat-label">Journal weeks</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">{allPosts.length}</span>
-        <span class="stat-label">Total posts</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">4.0</span>
-        <span class="stat-label">GPA</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">{researchProjects.length}</span>
-        <span class="stat-label">Research projects</span>
-      </div>
+  <section class="container home-section">
+    <div class="section-heading">
+      <h2>What I've been writing</h2>
+      <a class="text-link" href="/blog">All posts <span aria-hidden="true">↗</span></a>
     </div>
+    <ul class="notes-list">
+      {recent.map(post => <li>
+        <a href={`/blog/${post.slug}`}>
+          <span class="note-date">{month(post.data.date)}</span>
+          <span><span class="note-week">Week {weekNumber(post.data.title)}</span><strong>{cleanTitle(post.data.title)}</strong></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>)}
+    </ul>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="highlight-card">
-        <div class="highlight-content">
-          <p class="section-label">Project</p>
-          <h2>Deaf &amp; Dignity — BPSSD Initiative</h2>
-          <p>
-            Connecting the craftsmanship of Bhagat Puran Singh School for the Deaf students
-            with Sikh communities through student-led research and outreach. I'm excited
-            to present this work at NASMDA 2027.
-          </p>
-        </div>
-        <a href="/research/deaf-and-dignity" class="highlight-link">Learn more &rarr;</a>
-      </div>
+  <section class="container home-section journey">
+    <div class="section-heading"><h2>A few milestones</h2><a class="text-link" href="/about#resume">More about my work ↗</a></div>
+    <div class="milestones">
+      <article><time>2026</time><div><h3>Destination Imagination Global Finals</h3><p>After eight years of DI, our team placed 10th in the world in improv.</p></div></article>
+      <article><time>2026</time><div><h3>Dental and healthcare shadowing</h3><p>Getting to observe patient care in person made the science I study feel a lot more real.</p></div></article>
+      <article><span class="milestone-date">Research</span><div><h3>Life science &amp; dentistry capstone</h3><p>Placed third in a research project about the connection between biology and dental care.</p></div></article>
     </div>
   </section>
-
-  {recent.length > 0 && (
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-label">Dental journal</p>
-            <h2>Recent weeks</h2>
-          </div>
-          <a href="/blog" class="btn-text">All posts &rarr;</a>
-        </div>
-        <ul class="journal-grid">
-          {recent.map((post) => (
-            <li>
-              <a href={`/blog/${post.slug}`} class="journal-card">
-                <span class="journal-week">Week {getWeekNumber(post.data.title) ?? '—'}</span>
-                <span class="journal-title">{post.data.title.replace(/^Week \d+ – /, '')}</span>
-                <time datetime={post.data.date.toISOString()}>
-                  {post.data.date.toLocaleDateString('en-US', {
-                    month: 'short',
-                    day: 'numeric',
-                  })}
-                </time>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )}
-
-  <section class="section">
-    <div class="container">
-      <p class="section-label">Explore</p>
-      <nav class="explore-nav" aria-label="Site sections">
-        <a href="/blog" class="explore-link">
-          <span class="explore-name">Blog</span>
-          <span class="explore-desc">Weekly dental journal &amp; writing</span>
-        </a>
-        <a href="/research" class="explore-link">
-          <span class="explore-name">Research</span>
-          <span class="explore-desc">Capstone projects &amp; Deaf inclusion research</span>
-        </a>
-        <a href="/books" class="explore-link">
-          <span class="explore-name">Books</span>
-          <span class="explore-desc">Science, health &amp; culture reviews</span>
-        </a>
-        <a href="/about" class="explore-link">
-          <span class="explore-name">About</span>
-          <span class="explore-desc">Story, activities &amp; resume</span>
-        </a>
-      </nav>
-    </div>
+  <section class="container end-note">
+    <div><h2>Have something to share?</h2><p>I'm always interested in learning about dentistry, research, and community work.</p></div>
+    <div class="end-links"><a href={`mailto:${site.email}`}>Email me ↗</a><a href="/books">My bookshelf ↗</a></div>
   </section>
 </Layout>
 
 <style>
-  .hero {
-    padding: clamp(3.5rem, 8vw, 5.5rem) 0 clamp(2.5rem, 5vw, 3.5rem);
-    background:
-      radial-gradient(ellipse 70% 50% at 100% 0%, rgba(220, 238, 233, 0.6) 0%, transparent 55%),
-      var(--bg);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-    align-items: start;
-  }
-
-  .hero-main h1 {
-    margin-bottom: 0.75rem;
-  }
-
-  .hero-greeting {
-    font-family: var(--font-serif);
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    font-weight: 700;
-    color: var(--accent-dark);
-    margin: 0 0 0.5rem;
-    letter-spacing: -0.01em;
-  }
-
-  .hero-lead {
-    font-size: 1.08rem;
-    color: var(--text-muted);
-    line-height: 1.65;
-    max-width: 32ch;
-    margin-bottom: 1.25rem;
-  }
-
-  .hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .meta-chip {
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 0.35rem 0.85rem;
-    border-radius: 999px;
-    background: var(--accent-light);
-    color: var(--accent-dark);
-  }
-
-  .featured-card {
-    display: block;
-    padding: 1.75rem;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    text-decoration: none;
-    color: inherit;
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-  }
-
-  .featured-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow);
-    border-color: #c8d9d4;
-  }
-
-  .featured-label {
-    display: block;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.65rem;
-  }
-
-  .featured-card h2 {
-    font-size: 1.45rem;
-    margin-bottom: 0.65rem;
-    line-height: 1.25;
-  }
-
-  .featured-card p {
-    font-size: 0.95rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-    margin-bottom: 1rem;
-  }
-
-  .featured-link {
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--accent);
-  }
-
-  .featured-card:hover .featured-link {
-    color: var(--accent-dark);
-  }
-
-  .stats-bar {
-    padding: 2rem 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    text-align: center;
-  }
-
-  .stat-num {
-    display: block;
-    font-family: var(--font-serif);
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--accent-dark);
-    line-height: 1;
-    margin-bottom: 0.3rem;
-  }
-
-  .stat-label {
-    font-size: 0.78rem;
-    font-weight: 500;
-    color: var(--text-muted);
-    letter-spacing: 0.02em;
-  }
-
-  .highlight-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    padding: 2rem 2.25rem;
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-  }
-
-  .highlight-content h2 {
-    margin-bottom: 0.5rem;
-    font-size: 1.65rem;
-  }
-
-  .highlight-content p {
-    color: var(--text-muted);
-    margin: 0;
-    max-width: 48ch;
-    line-height: 1.65;
-  }
-
-  .highlight-link {
-    flex-shrink: 0;
-    font-weight: 600;
-    font-size: 0.92rem;
-    text-decoration: none;
-    color: var(--accent);
-    white-space: nowrap;
-  }
-
-  .highlight-link:hover {
-    color: var(--accent-dark);
-    text-decoration: underline;
-  }
-
-  .section-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .section-head h2 {
-    margin: 0;
-  }
-
-  .journal-grid {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.85rem;
-  }
-
-  .journal-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 1.15rem 1.35rem;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    text-decoration: none;
-    color: inherit;
-    transition: background 0.15s, border-color 0.15s;
-  }
-
-  .journal-card:hover {
-    background: var(--bg-soft);
-    border-color: #c8d9d4;
-  }
-
-  .journal-week {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
-  .journal-title {
-    font-family: var(--font-serif);
-    font-size: 1.05rem;
-    font-weight: 600;
-    line-height: 1.35;
-    color: var(--text);
-  }
-
-  .journal-card:hover .journal-title {
-    color: var(--accent-dark);
-  }
-
-  .journal-card time {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-  }
-
-  .explore-nav {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    margin-top: 1.25rem;
-  }
-
-  .explore-link {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    padding: 1.25rem 1.5rem;
-    text-decoration: none;
-    color: inherit;
-    border-bottom: 1px solid var(--border);
-    border-right: 1px solid var(--border);
-    transition: background 0.15s;
-  }
-
-  .explore-link:nth-child(2n) {
-    border-right: none;
-  }
-
-  .explore-link:nth-last-child(-n+2) {
-    border-bottom: none;
-  }
-
-  .explore-link:hover {
-    background: var(--bg-soft);
-  }
-
-  .explore-name {
-    font-family: var(--font-serif);
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--text);
-  }
-
-  .explore-link:hover .explore-name {
-    color: var(--accent-dark);
-  }
-
-  .explore-desc {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-  }
-
-  @media (max-width: 768px) {
-    .hero-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .stats-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .highlight-card {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .journal-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .explore-nav {
-      grid-template-columns: 1fr;
-    }
-
-    .explore-link {
-      border-right: none;
-    }
-
-    .explore-link:nth-last-child(-n+2) {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .explore-link:last-child {
-      border-bottom: none;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .section-head {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
+  .intro{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,.72fr);gap:clamp(2rem,6vw,5.5rem);align-items:center;padding-block:clamp(3.7rem,8vw,7rem) clamp(3.7rem,7vw,6rem)}
+  .intro h1{font-size:clamp(3.7rem,7vw,6.4rem);letter-spacing:-.065em;line-height:1.02;margin:.85rem 0 1.45rem}
+  .intro h1 em{color:var(--accent);font-weight:500}
+  .intro-lead{font-size:clamp(1.15rem,2.2vw,1.45rem);color:var(--text);line-height:1.55;max-width:35ch}
+  .intro-copy>p:not(.eyebrow){max-width:53ch}
+  .intro-copy>p:not(.eyebrow):not(.intro-lead){color:var(--text-muted)}
+  .intro-links{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:1.8rem}
+  .journal-panel{border-top:2px solid var(--text);border-bottom:1px solid var(--border);padding:1.25rem 0 1.1rem}
+  .journal-top{display:flex;align-items:center;justify-content:space-between}
+  .journal-top a{text-decoration:none;font-size:1.2rem}
+  .journal-number{font-family:var(--font-serif);font-size:clamp(3.4rem,6vw,4.7rem);font-weight:600;line-height:1.12;color:var(--text);letter-spacing:-.05em}
+  .journal-number span{font-size:1.15rem;font-family:var(--font-sans);font-weight:400;letter-spacing:0;color:var(--text-muted)}
+  .journal-description{font-size:.92rem;color:var(--text-muted);margin:.3rem 0 1rem}
+  .journal-calendar{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px}
+  .calendar-cell{display:block;aspect-ratio:1;border-radius:3px;background:var(--border);transition:transform .2s, background .2s}
+  .calendar-cell.written{background:var(--calendar);border:1px solid var(--calendar-border)}
+  .calendar-cell.written:hover,.calendar-cell.written:focus-visible{background:var(--accent);transform:scale(1.22);z-index:2}
+  .calendar-cell.newest{background:var(--accent);border-color:var(--accent)}
+  .calendar-caption{display:flex;justify-content:space-between;font: .71rem var(--font-mono);color:var(--text-muted);margin-top:.5rem}
+  .latest-note{display:flex;flex-direction:column;gap:.45rem;border-top:1px solid var(--border);padding-top:1rem;margin-top:1.3rem;text-decoration:none;color:var(--text)}
+  .latest-note strong{font-size:1.12rem;font-weight:600;line-height:1.35}
+  .latest-note>span:last-child{font-size:.85rem;color:var(--accent);font-weight:500}
+  .latest-note:hover strong{color:var(--accent)}
+  .feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.5rem,4vw,3.8rem);align-items:center;padding:1.2rem 0 3.4rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .feature-photo{position:relative;display:block;overflow:hidden;align-self:stretch;min-height:240px;background:var(--bg-soft);border-radius:3px}
+  .feature-photo img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .65s ease}
+  .feature-photo:hover img{transform:scale(1.025)}
+  .photo-label{position:absolute;bottom:.7rem;left:.7rem;padding:.3rem .55rem;background:#171815db;color:#fff;font: .72rem var(--font-mono)}
+  .feature-copy{padding-block:1.25rem}
+  .feature-copy h2{font-size:clamp(2.6rem,4.4vw,3.8rem);margin:.45rem 0 .3rem}
+  .feature-subtitle{font-weight:500;color:var(--accent);margin-bottom:1.25rem!important;font-size:.93rem}
+  .feature-copy p:not(.eyebrow):not(.feature-subtitle){color:var(--text-muted);font-size:1rem;line-height:1.65}
+  .home-section{padding-block:clamp(2.8rem,5vw,4.3rem);border-bottom:1px solid var(--border)}
+  .section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.3rem}
+  .section-heading h2{margin:0}
+  .notes-list{padding:0;margin:0;list-style:none}
+  .notes-list li{border-top:1px solid var(--border)}
+  .notes-list li:last-child{border-bottom:1px solid var(--border)}
+  .notes-list a{display:grid;grid-template-columns:110px 1fr auto;gap:1rem;padding:1rem .2rem;align-items:center;text-decoration:none;color:var(--text)}
+  .notes-list a:hover{color:var(--accent);background:var(--bg-soft)}
+  .note-date,.note-week,.milestones time,.milestone-date{color:var(--text-muted);font: .78rem var(--font-mono)}
+  .note-week{display:inline-block;min-width:75px;margin-right:.65rem}
+  .notes-list strong{font-size:1.04rem;font-weight:500}
+  .arrow{color:var(--accent);font-size:1.2rem}
+  .milestones article{display:grid;grid-template-columns:110px 1fr;gap:1rem;align-items:start;border-top:1px solid var(--border);padding:1.3rem .2rem}
+  .milestones time,.milestone-date{padding-top:.3rem}
+  .milestones h3{font:600 1.12rem var(--font-sans);margin:0 0 .3rem}
+  .milestones p{color:var(--text-muted);font-size:.95rem;margin:0}
+  .end-note{padding-block:3rem;display:flex;gap:2rem;align-items:center;justify-content:space-between}
+  .end-note h2{font-size:2rem}.end-note p{color:var(--text-muted);margin:0}
+  .end-links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;white-space:nowrap;font-size:.95rem}
+  @media(max-width:760px){.intro,.feature{grid-template-columns:1fr;gap:1.8rem}.intro{padding-block:3.1rem 3rem}.feature{padding-bottom:2rem}.feature-photo{min-height:0}.feature-photo img{height:auto;aspect-ratio:16/9}.feature-copy{padding:0}.section-heading{align-items:flex-start;flex-direction:column;gap:.45rem}.notes-list a{grid-template-columns:62px 1fr auto;gap:.5rem}.note-week{display:block;margin-right:0;margin-bottom:.3rem}.milestones article{grid-template-columns:64px 1fr}.end-note{align-items:flex-start;flex-direction:column;gap:1rem}}
 </style>

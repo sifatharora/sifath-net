@@ -1,6 +1,6 @@
 ---
 title: "Week 48 – The Cell Cycle and Tissue Renewal"
-description: "Exploring how cells divide, regulate growth, and contribute to the maintenance of living tissues."
+description: "What actually has to happen before a cell can divide, and why it matters for the tissues in our mouths."
 date: 2026-12-16
 category: dentistry
 tags: ["dental journal", "smiles science and service", "AP Biology"]
@@ -8,16 +8,12 @@ tags: ["dental journal", "smiles science and service", "AP Biology"]
 
 *Catch-up entry for 2026-12-16; written in December 2026. Reflections may refer to earlier learning.*
 
-One of the topics I have been exploring in AP Biology is the cell cycle. Although cell division may seem like a straightforward process, there is a surprising amount of regulation involved in making sure it happens properly.
+When I think of the cell cycle, I usually think of the four stages of mitosis. But there's a lot happening long before a cell reaches mitosis.
 
-## More Than Mitosis
+During interphase, a cell grows and makes a copy of its DNA. Mitosis separates the duplicated chromosomes, and cytokinesis divides the cell into two. There are also checkpoints along the way that help determine whether it's ready to move on to the next stage.
 
-Before a cell divides, it goes through interphase, during which it grows and copies its DNA. Mitosis separates the duplicated chromosomes, and cytokinesis divides the cell into two daughter cells.
+## Why it matters to tissues
 
-The cell cycle also has checkpoints that help regulate progression from one stage to the next. These checkpoints are important because cell division must be coordinated with conditions inside and outside the cell.
+The body needs to replace cells, including the cells that line the mouth. It's interesting to think about how many things have to happen at such a small scale for something as normal as tissue renewal to take place.
 
-## Why Tissue Renewal Matters
-
-Cell division helps replace cells in tissues throughout the body, including the tissues that line the mouth. The oral cavity is a useful example of how everyday biological processes relate to dentistry. There is so much happening at the cellular level that we cannot see just by looking at a person's teeth.
-
-Learning about the cell cycle reminds me of the importance of studying both individual mechanisms and the larger systems they support. As I continue building my foundation in biology, I want to understand not only how the body works, but also how scientists investigate the processes that keep it functioning.
+This is another example of why I want to understand the biology behind dentistry. You can't always see what's happening within a tissue just by looking at it, and knowing how its cells work makes it easier to ask more useful questions about oral health.

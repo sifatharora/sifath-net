@@ -27,14 +27,13 @@ function formatDate(date: Date) {
 
 <Layout
   title="Blog"
-  description="Smiles, Science, and Service — Sifath Arora's weekly dental journal and writing on dentistry, education, and community."
+  description="My dental journal and other writing."
 >
   <div class="container page-header page-header--wide">
-    <p class="section-label">Smiles, Science &amp; Service</p>
-    <h1>Dental journal &amp; blog</h1>
+    <p class="section-label">Writing</p>
+    <h1>My journal.</h1>
     <p>
-      Weekly reflections on dentistry, oral health, and my journey through high school —
-      plus writing on education, community, and culture.
+      I started writing about dentistry because I wanted to learn something new every week. This is where I keep those notes, along with thoughts about school, community, and life.
     </p>
   </div>
 
@@ -74,7 +73,7 @@ function formatDate(date: Date) {
     )}
 
     {posts.length === 0 && (
-      <p class="empty-state">No posts yet. Check back soon!</p>
+      <p class="empty-state">Nothing here yet.</p>
     )}
   </div>
 </Layout>
@@ -84,3 +83,4 @@ function formatDate(date: Date) {
     padding-bottom: 4rem;
   }
 </style>
+

@@ -1,51 +1,39 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
-
-export async function getStaticPaths() {
-  const projects = await getCollection('research');
-  return projects.map((project) => ({
-    params: { slug: project.slug },
-    props: { project },
-  }));
+export async function getStaticPaths(){
+  const projects=await getCollection('research');
+  return projects.map(project=>({params:{slug:project.slug},props:{project}}));
 }
-
-const { project } = Astro.props;
-const { Content } = await project.render();
+const {project}=Astro.props;
+const {Content}=await project.render();
+const bpssd=project.slug==='deaf-and-dignity';
 ---
-
 <Layout title={project.data.title} description={project.data.description}>
   <article class="container post-page">
     <header class="post-header">
-      <span class="category-pill">Research</span>
+      <p class="category-pill">{project.data.category||'Research'}</p>
       <h1>{project.data.title}</h1>
-      {project.data.award && <p class="award-badge">{project.data.award}</p>}
-      <div class="post-header-meta">
-        <time datetime={project.data.date.toISOString()}>
-          {project.data.date.toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-          })}
-        </time>
-        {project.data.category && <span>{project.data.category}</span>}
-      </div>
-      {project.data.tags.length > 0 && (
-        <ul class="tag-list">
-          {project.data.tags.map((tag) => (
-            <li class="tag">{tag}</li>
-          ))}
-        </ul>
-      )}
+      <div class="post-header-meta"><time datetime={project.data.date.toISOString()}>{project.data.date.toLocaleDateString('en-US',{year:'numeric',month:'long',timeZone:'UTC'})}</time>{project.data.award&&<span>{project.data.award}</span>}</div>
     </header>
-    <div class="prose">
-      <Content />
-    </div>
-    <a href="/research" class="back-link">&larr; Back to research</a>
+    {bpssd&&<figure class="project-figure"><img src="/images/bpssd-visit.webp" alt="A photo from my December visit to India, with a bouquet of roses" width="1500" height="844" fetchpriority="high"/><figcaption>A moment from my December 2026 trip to India.</figcaption></figure>}
+    <div class="prose"><Content/></div>
+    {bpssd&&<section class="artisans">
+      <div>
+        <p class="eyebrow">Bhagat Puran Singh School for the Deaf</p>
+        <h2>See what the artisans make.</h2>
+        <p>The BPS Kiratghar Foundation showcases handcrafted keychains, dupattas, headcovers, pencil holders, and Pothi Sahib covers as part of its Dasvandh gift bundles.</p>
+        <a class="text-link" href="https://bpskiratghar.com/mydasvandhgiftbundle/" target="_blank" rel="noopener noreferrer">Explore the original gift-bundle collection ↗</a>
+      </div>
+      <ul aria-label="Examples from the collection"><li>Keychains</li><li>Dupattas &amp; headcovers</li><li>Pothi Sahib covers</li><li>Pencil holders</li></ul>
+    </section>}
+    <a href="/research" class="back-link">← Back to research</a>
   </article>
 </Layout>
-
 <style>
-  .post-header .category-pill {
-    margin-bottom: 1rem;
-  }
+  .project-figure{margin:0 0 2rem;max-width:880px}.project-figure img{width:100%;height:auto;border-radius:3px}.project-figure figcaption{font:.78rem/1.5 var(--font-mono);color:var(--text-muted);margin-top:.65rem}
+  .artisans{margin-top:3rem;max-width:880px;border-block:1px solid var(--border);padding:1.8rem 0;display:grid;grid-template-columns:1.4fr 1fr;gap:2rem}
+  .artisans h2{font-size:2rem}.artisans p:not(.eyebrow){color:var(--text-muted);font-size:.96rem}
+  .artisans ul{list-style:none;padding:0;margin:0;align-self:center}.artisans li{font-size:.9rem;padding:.65rem 0;border-bottom:1px solid var(--border)}
+  @media(max-width:650px){.artisans{grid-template-columns:1fr;gap:1rem}}
 </style>

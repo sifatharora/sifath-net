@@ -1,6 +1,6 @@
 ---
 title: "Week 49 – Understanding Osmosis and Water Potential"
-description: "Reflecting on water movement, selectively permeable membranes, and the importance of quantitative biology."
+description: "Why water moves across membranes and what water potential has to do with it."
 date: 2026-12-23
 category: dentistry
 tags: ["dental journal", "smiles science and service", "AP Biology"]
@@ -8,18 +8,16 @@ tags: ["dental journal", "smiles science and service", "AP Biology"]
 
 *Catch-up entry for 2026-12-23; written in December 2026. Reflections may refer to earlier learning.*
 
-Osmosis is a concept that seems simple at first, but studying it in greater depth has shown me how much chemistry and mathematics contribute to our understanding of biology.
+At first, osmosis sounds pretty straightforward: water moves across a selectively permeable membrane. Once we added water potential to the equation in AP Biology, I realized there was a lot more to it.
 
-## What Determines the Movement of Water?
+## How do we know which way water will move?
 
-Osmosis is the net movement of water across a selectively permeable membrane. In AP Biology, water potential gives us a way to predict the direction of water movement. Water moves from a region of higher water potential toward a region of lower water potential.
+Water moves from higher water potential to lower water potential. Solutes lower water potential, while pressure can change it as well. When studying plant cells, you have to consider both before you can predict what will happen.
 
-In our study of plant cells, we use the relationship between solute potential and pressure potential to understand how water moves. Adding solutes lowers solute potential, while pressure can also affect the total water potential.
+What I like about this topic is that it's not just another definition to memorize. We can actually calculate water potential, compare it with our observations, and use graphs to see whether our predictions match the results.
 
-## Bringing Biology and Mathematics Together
+## Why I find this interesting
 
-What I appreciate about studying water potential is that it allows us to move beyond simply describing a biological process. We can use calculations, measurements, and graphs to make predictions and compare them with observations.
+I've been noticing how much biology depends on chemistry and math. The same subjects that can feel completely separate in school end up working together when you try to explain what happens in the body.
 
-This is especially relevant to my interest in healthcare and dentistry. Many biological processes involve interactions between chemistry, physics, and mathematics, and studying those subjects together helps me approach scientific questions more thoughtfully.
-
-As the year comes to a close, I want to keep building on these connections. My goal for this journal is not just to record what I learn, but to explore how that knowledge might eventually contribute to better healthcare.
+That's one of the reasons I've enjoyed keeping this journal. Even when the topic isn't directly related to teeth, it helps me build the understanding I'll need to explore oral health and dentistry in more depth.
