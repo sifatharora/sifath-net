@@ -1,16 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap');
 :root {
   color-scheme: light;
-  --bg:#fbf9f4;--bg-elevated:#fffdf8;--bg-soft:#f1ede4;
-  --text:#252720;--text-muted:#6b6a5f;--accent:#a24d34;--accent-dark:#773523;
-  --accent-light:#f2ded2;--border:#dfd9cd;--calendar:#b4c7b5;--calendar-border:#9cae9d;
-  --shadow-sm:0 3px 12px #24271e0a;--shadow:0 12px 35px #24271e12;--radius:3px;--radius-lg:4px;
+  --bg:#f8f7f2;--bg-elevated:#fffefa;--bg-soft:#edf0f4;
+  --text:#1c2c44;--text-muted:#59687a;--accent:#244b78;--accent-dark:#102d50;
+  --accent-light:#dce7f4;--border:#d7dce2;--calendar:#a2b9d4;--calendar-border:#90a8c6;
+  --shadow-sm:0 3px 12px #152b4c0a;--shadow:0 12px 35px #152b4c12;--radius:3px;--radius-lg:4px;
   --font-serif:'Fraunces',Georgia,serif;--font-sans:'DM Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;
   --max-width:1050px;--content-width:705px;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#1c201d;--bg-elevated:#242923;--bg-soft:#2a302a;--text:#f4eee2;--text-muted:#b2b7aa;--accent:#f0a489;--accent-dark:#ffd0bb;--accent-light:#44322b;--border:#414a40;--calendar:#678368;--calendar-border:#839c84;--shadow-sm:0 3px 12px #0003;--shadow:0 12px 35px #0004;
+  --bg:#101b2d;--bg-elevated:#17263b;--bg-soft:#20344f;--text:#f1f3f8;--text-muted:#becbdd;--accent:#a9c8f1;--accent-dark:#e0edff;--accent-light:#253f60;--border:#344963;--calendar:#607fa5;--calendar-border:#819cc0;--shadow-sm:0 3px 12px #0003;--shadow:0 12px 35px #0004;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
