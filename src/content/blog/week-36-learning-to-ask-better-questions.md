@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service"]
 ---
 
-*Catch-up entry for 2026-09-23; written in October 2026. Reflections may refer to earlier experiences.*
-
 Looking back at my summer shadowing at The EyeSite and Ballard Modern Dentistry, I have been thinking about how to make future learning experiences more meaningful.
 
 One place to start is the questions I bring with me.

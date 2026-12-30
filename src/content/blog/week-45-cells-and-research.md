@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service", "AP Biology"]
 ---
 
-*Catch-up entry for 2026-11-25; written in November 2026. Reflections may refer to earlier learning.*
-
 My AP Biology journey has recently brought me to cell structure and function. Learning about organelles has helped me see a cell as a coordinated system rather than a collection of labeled parts.
 
 ## A System of Interconnected Structures

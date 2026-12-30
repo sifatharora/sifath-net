@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service"]
 ---
 
-*Catch-up entry for 2026-09-09; written in October 2026. Reflections may refer to earlier experiences.*
-
 Starting sophomore year with AP Biology gives me another way to approach the questions in this journal. Chemistry helped me think about enamel and acids. Biology makes me curious about the living communities involved.
 
 ## A Small Ecosystem

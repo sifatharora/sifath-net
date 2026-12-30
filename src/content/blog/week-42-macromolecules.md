@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service", "AP Biology"]
 ---
 
-*Catch-up entry for 2026-11-04; written in November 2026. Reflections may refer to earlier learning.*
-
 Recently, AP Biology has brought me back to chemistry through the study of macromolecules. Carbohydrates, lipids, proteins, and nucleic acids each contribute to the organization and function of living systems.
 
 ## Structure Determines Function

@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service"]
 ---
 
-*Catch-up entry for 2026-10-21; written in October 2026. Reflections may refer to earlier experiences.*
-
 On October 16–17, Seattle hosted the Sarbat AI & Impact Conference. I took part as a photographer, and one of the most meaningful parts of the experience was getting to communicate with and connect with Sikh Kaurs and other interesting people.
 
 ## A Camera and a Conversation

@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service"]
 ---
 
-*Catch-up entry for 2026-09-30; written in October 2026. Reflections may refer to earlier experiences.*
-
 One reason I keep returning to prevention is that timing can change what is possible. Tooth decay develops through a process, and its earliest changes are different from an established hole in a tooth.
 
 ## Understanding the Difference

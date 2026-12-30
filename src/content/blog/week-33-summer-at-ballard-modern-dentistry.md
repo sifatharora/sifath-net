@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service"]
 ---
 
-*Catch-up entry for 2026-09-02; written in October 2026. Reflections may refer to earlier experiences.*
-
 Along with my time at The EyeSite, I shadowed at Ballard Modern Dentistry this summer. Looking back as the school year begins, I am grateful that my interest in dentistry has given me opportunities to explore a real healthcare workplace.
 
 ## Making a Career Interest More Concrete

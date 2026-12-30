@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service"]
 ---
 
-*Catch-up entry for 2026-10-14; written in October 2026. Reflections may refer to earlier experiences.*
-
 The title of this website, “Smiles, Science & Service,” brings together interests that I want to keep connected. Dentistry gives me a direction, science gives me questions, and service gives me a reason to think about who benefits from what I learn.
 
 ## More Than Separate Interests

@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service"]
 ---
 
-*Catch-up entry for 2026-10-07; written in October 2026. Reflections may refer to earlier experiences.*
-
 Dentistry attracts me because it combines science with work that affects people directly. As I keep exploring that goal, I want to give communication as much attention in this journal as the scientific topics.
 
 ## Explaining Something Clearly

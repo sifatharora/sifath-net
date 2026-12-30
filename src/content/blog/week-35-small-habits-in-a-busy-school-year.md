@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service"]
 ---
 
-*Catch-up entry for 2026-09-16; written in October 2026. Reflections may refer to earlier experiences.*
-
 A new school year is a good time to think about habits. With classes, activities, and other commitments competing for attention, a routine has to be something I can actually repeat.
 
 ## Knowing and Doing

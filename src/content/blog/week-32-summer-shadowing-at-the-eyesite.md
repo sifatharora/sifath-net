@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service"]
 ---
 
-*Catch-up entry for 2026-08-26; written in October 2026. Reflections may refer to earlier experiences.*
-
 This summer, I shadowed at The EyeSite in Seattle. Although my main career interest is dentistry, spending time in another healthcare setting gave me a different starting point for thinking about patient care.
 
 ## Exploring Beyond One Career

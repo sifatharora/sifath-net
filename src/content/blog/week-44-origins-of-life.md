@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service", "AP Biology"]
 ---
 
-*Catch-up entry for 2026-11-18; written in November 2026. Reflections may refer to earlier learning.*
-
 One of the biggest questions I have encountered in AP Biology is how life began. Unlike many classroom questions, this one does not have a complete, definitive answer.
 
 ## Investigating the Origins of Life

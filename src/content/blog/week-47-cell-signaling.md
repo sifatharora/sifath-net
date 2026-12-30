@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service", "AP Biology"]
 ---
 
-*Catch-up entry for 2026-12-09; written in December 2026. Reflections may refer to earlier learning.*
-
 One of the things I find really interesting about cells is that they don't work independently. They constantly receive and respond to messages from their surroundings.
 
 In AP Biology, we break cell signaling down into reception, transduction, and response. First, a signaling molecule binds to a receptor. That starts a series of changes inside the cell, which eventually produce a response.

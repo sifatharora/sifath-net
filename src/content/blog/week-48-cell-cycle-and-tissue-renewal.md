@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service", "AP Biology"]
 ---
 
-*Catch-up entry for 2026-12-16; written in December 2026. Reflections may refer to earlier learning.*
-
 When I think of the cell cycle, I usually think of the four stages of mitosis. But there's a lot happening long before a cell reaches mitosis.
 
 During interphase, a cell grows and makes a copy of its DNA. Mitosis separates the duplicated chromosomes, and cytokinesis divides the cell into two. There are also checkpoints along the way that help determine whether it's ready to move on to the next stage.

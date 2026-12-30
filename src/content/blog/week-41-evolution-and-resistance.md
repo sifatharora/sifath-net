@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service", "AP Biology"]
 ---
 
-*Catch-up entry for 2026-10-28; written in November 2026. Reflections may refer to earlier learning.*
-
 One of the topics I have been exploring in AP Biology is evolution. What interests me most is how a process that can seem abstract in class has direct consequences for modern medicine.
 
 ## Natural Selection in Action

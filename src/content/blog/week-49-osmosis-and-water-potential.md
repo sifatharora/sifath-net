@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service", "AP Biology"]
 ---
 
-*Catch-up entry for 2026-12-23; written in December 2026. Reflections may refer to earlier learning.*
-
 At first, osmosis sounds pretty straightforward: water moves across a selectively permeable membrane. Once we added water potential to the equation in AP Biology, I realized there was a lot more to it.
 
 ## How do we know which way water will move?

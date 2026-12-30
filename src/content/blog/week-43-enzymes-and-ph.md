@@ -6,8 +6,6 @@ category: dentistry
 tags: ["dental journal", "smiles science and service", "AP Biology"]
 ---
 
-*Catch-up entry for 2026-11-11; written in November 2026. Reflections may refer to earlier learning.*
-
 Studying enzymes in AP Biology has made me curious about how living organisms carry out chemical reactions efficiently. Most enzymes are proteins that accelerate reactions by lowering activation energy.
 
 ## Why Conditions Matter
